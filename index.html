@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del tractor 85ATX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taller de mantenimiento — directo, claro, para un operario con el celular en la mano
+   IDEA: la ficha técnica del fabricante (banda negra, filete amarillo) convertida en manual de bolsillo
+   PICTURE: boceto del tractor arriba; fotos reales del taller con puntos numerados que se tocan
+   COLOUR and TYPE: amarillo GAME #F5B800, negro #141414, blanco; Barlow Condensed + Barlow
+   LAYOUT: barra fija con secciones; bandas a todo el ancho */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#f4f1e8,#1c1c1c);--mute:light-dark(#5a5a5a,#a9a9a9);--line:light-dark(#dcd6c4,#333);--y:#F5B800;--blk:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+button{font-family:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:700;margin-bottom:6px}
+h3{font-size:22px;font-weight:700;margin:22px 0 8px}
+p{margin:0 0 10px}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch;margin-bottom:22px}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* barra */
+header{position:sticky;top:0;z-index:20;background:var(--blk);color:#fff;border-bottom:4px solid var(--y)}
+.bar{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(5vw,16px)}
+.logo{font:italic 800 28px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--y)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 380px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 10px;border-radius:6px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#2b2b2b;outline:none}
+.seg{display:flex;background:#2b2b2b;border-radius:8px;padding:3px}
+.seg button{font:600 14px Barlow,sans-serif;border:0;background:none;color:#ddd;padding:9px 12px;border-radius:6px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--y);color:#141414}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+/* hero */
+.hero{background:var(--y);color:#141414}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.hero h1 i{font-weight:800}
+.hero p{font-size:18px;max-width:46ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpi{background:#141414;color:#fff;border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 30px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--y)}
+.kpi span{font-size:14px}
+.hero figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px #0003;border:4px solid #141414}
+.range{background:#141414;color:#fff;border-radius:10px;padding:12px 14px;font-size:16px;max-width:none}
+.range b{color:var(--y)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}}
+/* ficha */
+.sheet{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.sheet-h{background:#000;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;padding:10px 18px 8px;border-bottom:7px solid var(--y)}
+.sheet-h b{font:italic 800 clamp(44px,8vw,72px)/1 "Barlow Condensed",Barlow,sans-serif}
+.sheet-h span{font:italic 700 clamp(18px,2.6vw,28px) "Barlow Condensed",Barlow,sans-serif}
+.cols{columns:3 290px;column-gap:28px;padding:16px 20px}
+.blk{break-inside:avoid;margin-bottom:14px}
+.blk h4{margin:0 0 4px;font:700 15px Barlow,sans-serif;text-decoration:underline}
+.blk ul{margin:0;padding-left:18px;font-size:14px;line-height:1.4}
+.blk em{display:block;font-style:normal;font-weight:700;text-decoration:underline;font-size:14px;margin-top:4px}
+/* dimensiones */
+.dimg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:start}
+@media(max-width:860px){.dimg{grid-template-columns:1fr}}
+.paper{background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* marchas */
+.gears{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px}
+@media(max-width:860px){.gears{grid-template-columns:1fr}}
+.gpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.gpick button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:700 18px "Barlow Condensed",Barlow,sans-serif;cursor:pointer}
+.gpick button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141414}
+.gout{background:var(--blk);color:#fff;border-radius:12px;padding:18px}
+.gout .big{font:700 clamp(48px,8vw,72px)/1 "Barlow Condensed",Barlow,sans-serif;color:var(--y)}
+.gout small{color:#ccc;font-size:15px}
+.rows{display:grid;gap:5px;margin-top:4px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) 92px;align-items:center;gap:8px;font-size:14px;cursor:pointer;border-radius:6px;padding:2px 4px}
+.row.on{background:var(--soft)}
+.track{position:relative;height:16px;background:var(--soft);border-radius:4px}
+.fill{position:absolute;top:0;bottom:0;background:var(--y);border-radius:4px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-left:42px;margin-right:100px}
+.note{font-size:14px;color:var(--mute)}
+/* partes */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button,.views button{font:600 15px Barlow,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.views button{border-width:1px;font-size:14px;padding:6px 12px;min-height:40px}
+.views button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141414}
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+.photo{position:relative;border-radius:10px;overflow:hidden;background:#000}
+.photo.tall{max-width:520px}
+.hs{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:#141414;color:var(--y);font:700 17px/1 "Barlow Condensed",Barlow,sans-serif;cursor:pointer;box-shadow:0 2px 6px #0008;padding:0}
+.hs.on{background:var(--y);color:#141414;transform:translate(-50%,-50%) scale(1.2)}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plist button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;background:none;border:0;border-left:4px solid transparent;color:var(--ink);font:16px Barlow,sans-serif;padding:8px 8px;cursor:pointer;border-radius:4px}
+.plist button.on{background:var(--soft);border-left-color:var(--y)}
+.plist b.k{font:700 18px "Barlow Condensed",Barlow,sans-serif;color:var(--mute)}
+.plist span small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.plist button:not(.on) small{display:none}
+/* capacidades */
+.capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cap{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.cap .q{font:700 34px/1 "Barlow Condensed",Barlow,sans-serif}
+.cap .q small{font:600 16px Barlow,sans-serif;color:var(--mute)}
+.cap h4{margin:0 0 6px;font:700 16px Barlow,sans-serif}
+.lub{display:inline-block;margin-top:8px;background:var(--blk);color:var(--y);font-weight:700;font-size:14px;padding:4px 8px;border-radius:5px}
+.cap p{font-size:14px;color:var(--mute);margin:8px 0 0}
+.soft{background:var(--soft)}
+/* guía */
+.pg{border-top:4px solid var(--ink);padding-top:12px;margin-top:30px}
+.pg .tag{display:inline-block;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.pg .tag.both{background:var(--y);color:#141414}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+ol,ul.chk{padding-left:22px;margin:0 0 10px}
+li{margin-bottom:4px}
+.legend{columns:2 220px;font-size:14px;line-height:1.35;padding-left:0;list-style:none}
+.legend li{break-inside:avoid}
+.warn{border-left:5px solid var(--y);background:var(--soft);padding:10px 14px;border-radius:4px;font-size:15px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+footer{background:var(--blk);color:#ccc;font-size:14px}
+[hidden]{display:none!important}
+.printgal{display:none}
+@media print{
+header{position:static}header nav,.seg{display:none}
+html{scroll-behavior:auto}
+.band{padding:14px 0}
+img,figure,.photo,.paper,.cap,.kpi,tr,.pg>.two,.pics>figure,.gout,.legend li,.warn,.range{break-inside:avoid;page-break-inside:avoid}
+h2,h3,.tag,.lead{break-after:avoid;page-break-after:avoid}
+section{break-inside:auto}
+.hero .wrap,.dimg,.gears,.pgrid,.two{display:block}
+.hero figure,.photo,.paper{margin-bottom:12px}
+.photo.tall{max-width:360px}
+.tabs,.views,.gpick,.pgrid{display:none}
+.printgal{display:block}
+.pg-item{break-inside:avoid;page-break-inside:avoid;margin:0 0 18px}
+.pg-item img{max-height:5.2in;max-width:100%;width:auto;border-radius:6px}
+.pg-item ol{columns:2;font-size:12px;margin:6px 0 0;padding-left:20px}
+img{max-height:9in;width:auto;max-width:100%}
+}
+
+@media(max-width:600px){.bar{padding:6px 12px;gap:4px 10px}.logo{font-size:24px;margin-right:auto}.seg{order:2}nav{order:3;flex-basis:100%}nav a{padding:8px 8px;font-size:14px}.seg button{min-height:36px;padding:6px 10px;font-size:13px}.hs{width:30px;height:30px;font-size:15px;border-width:2px}html{scroll-padding-top:110px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.axis{margin-right:0}.row{grid-template-columns:30px minmax(0,1fr) 78px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="bar">
+  <span class="logo">85ATX</span>
+  <nav aria-label="Secciones">
+    <a href="#ficha">Ficha técnica</a><a href="#guia">Guía</a><a href="#servicio">Servicio</a><a href="#dimensiones">Dimensiones</a><a href="#cardanes">Cardanes</a><a href="#capacidades">Capacidades</a><a href="#otros">Cambios de aceite</a><a href="#partes">Partes</a><a href="#marchas">Marchas</a>
+  </nav>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1>Tractor articulado 4x4 <i>GAME 85ATX</i></h1>
+    <p style="font-weight:700;margin-bottom:4px">Línea de inyección mecánica · motor Cummins 6CTA 8.3</p>
+    <p>Guía rápida para operarios: cómo se llaman sus partes principales, cuánto fluido lleva cada sistema y qué revisar antes de arrancar.</p>
+    <p class="range"><b>Opere siempre dentro del rango de operación.</b> Cada parte tiene un nivel o valor mínimo y máximo: niveles de fluidos, presiones, temperaturas y revoluciones deben mantenerse entre esos límites.</p>
+    <div class="kpis">
+      <div class="kpi"><b>260 HP</b><span>194 kW · Cummins 8.3</span></div>
+      <div class="kpi"><b>11 / 3</b><span>marchas adelante / atrás</span></div>
+      <div class="kpi"><b>34 km/h</b><span>velocidad máxima aprox. (11ª)</span></div>
+      <div class="kpi"><b>12,7–14,5 t</b><span>peso sin carga</span></div>
+    </div>
+  </div>
+  <figure><img src="img/hero.jpg?v=2" alt="Tractor GAME 85ATX trabajando en campo" width="928" height="670"></figure>
+</div></section>
+
+
+
+
+
+
+
+<section class="band" id="ficha"><div class="wrap">
+  <h2>Ficha técnica</h2>
+  <p class="lead">Traducción de la hoja de especificaciones del fabricante, con su misma organización.</p>
+  <div class="sheet">
+    <div class="sheet-h"><b>85ATX</b><span>TRACTOR ARTICULADO 4x4 &nbsp; 260 HP (194 KW)</span></div>
+    <div class="cols" id="specCols"></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="guia"><div class="wrap">
+  <h2>Guía del 85ATX de inyección mecánica</h2>
+  <p class="lead">Páginas 2-2, 2-3, 3-2, 3-4 y 4-14 del manual de operación básico (la 4-5 está en Puntos de servicio).</p>
+  <div><div class="pg"><span class="tag">Página 2-2</span><h3>Especificaciones generales</h3>
+<div class="two"><table><tbody>
+<tr><th>Motor</th><td>Cummins 8.3</td></tr><tr><th>Potencia</th><td>260 HP (194 kW)</td></tr><tr><th>Sistema eléctrico</th><td>12 voltios</td></tr></tbody></table>
+<div><p><b>Eje delantero – oscilante</b> y <b>eje trasero – rígido</b>: transmisión por engranajes planetarios de doble reducción y frenos de disco húmedo.</p>
+<p class="warn"><b>Bloqueo de diferencial (opcional):</b> accionado hidráulicamente, solo para uso momentáneo en terreno húmedo y resbaloso.</p></div></div></div>
+
+<div class="pg"><span class="tag">Página 2-3</span><h3>Capacidad de líquidos y especificaciones</h3>
+<table class="stack"><thead><tr><th>Sistema</th><th>Capacidad</th><th>Fluido a usar</th></tr></thead><tbody>
+<tr><td>Combustible</td><td class="n">120 gal (454 L)</td><td>Diésel 1-D o 2-D</td></tr>
+<tr><td>Tanque hidráulico</td><td class="n">44 gal (166,5 L)</td><td><b>IC8 Mobil Fluid 424</b></td></tr>
+<tr><td>Radiador</td><td class="n">15 gal (57 L)</td><td>Refrigerante de larga vida</td></tr>
+<tr><td>Motor</td><td class="n">7,5 gal (28,4 L)</td><td><b>IC15 Mobil 15W40</b></td></tr>
+<tr><td>Transmisión</td><td class="n">9 gal (34,1 L)</td><td>—</td></tr>
+<tr><td>Eje delantero</td><td class="n">8,25 gal (31,2 L)</td><td><b>Mobil Delvac 80W-90 Axle Oil</b></td></tr>
+<tr><td>Eje trasero</td><td class="n">8,25 gal (31,2 L)</td><td><b>Mobil Delvac 80W-90 Axle Oil</b></td></tr>
+<tr><td>Grasa</td><td></td><td>NLGI 2, EP, 3–5 % molibdeno, NLGI GC-LB</td></tr></tbody></table><p class="note" style="margin-top:8px">Los niveles siempre deben quedar entre el mínimo y el máximo.</p></div>
+
+<div class="pg"><span class="tag">Página 3-2</span><h3>Tablero de instrumentos</h3>
+<figure class="paper"><img src="img/b_tablero.jpg" alt="Tablero de instrumentos del 85ATX con letras de referencia" width="788" height="435"></figure>
+<ul class="legend" style="margin-top:12px">
+<li><b>A.</b> Luces de trabajo</li><li><b>B.</b> Interruptor de luz delantera</li><li><b>C.</b> Indicador de baja presión del acumulador</li><li><b>D.</b> Indicador de direccionales</li><li><b>E.</b> Interruptor de direccionales</li><li><b>F.</b> Indicador de derivación (bypass) del filtro de transmisión</li><li><b>G.</b> Interruptor de luces de emergencia</li><li><b>H.</b> Manómetro de presión de aceite del motor</li><li><b>I.</b> Luz del tablero</li><li><b>J.</b> Temperatura del refrigerante del motor</li><li><b>K.</b> Tacómetro / horómetro</li><li><b>L.</b> Indicador de alta temperatura del refrigerante</li><li><b>M.</b> Indicador de baja presión de aceite del motor</li><li><b>N.</b> Medidor de combustible</li><li><b>O.</b> Voltímetro</li><li><b>P.</b> Indicador/zumbador de derivación del filtro hidráulico</li><li><b>Q.</b> Presión del sistema de transmisión</li><li><b>R.</b> Indicador de baja presión de transmisión</li><li><b>S.</b> Pantalla de marcha / código de diagnóstico</li><li><b>T.</b> Indicador/zumbador de nivel bajo de aceite hidráulico</li><li><b>U.</b> Indicador del bloqueo de diferencial</li><li><b>V.</b> Interruptor del bloqueo de diferencial</li><li><b>W.</b> Interruptor del freno de parqueo</li><li><b>X.</b> Llave de encendido</li><li><b>Y.</b> Botón de arranque del motor</li><li><b>Z.</b> Acelerador del motor</li><li><b>AA.</b> Indicador del freno de estacionamiento</li><li><b>BB.</b> Indicador de bloqueo del convertidor de par</li><li><b>CC.</b> Indicador de alta temperatura de transmisión</li><li><b>DD.</b> Temperatura del sistema de transmisión</li><li><b>EE.</b> Regulador de luz del tablero</li></ul></div>
+
+<div class="pg"><span class="tag">Página 3-4</span><h3>Encendido del tractor</h3>
+<div class="two"><div>
+<ol><li>Verifique que el <b>freno de parqueo esté aplicado</b>: sin él, el tractor no arranca.</li><li>Gire la llave a <b>On</b>.</li><li>Lleve el acelerador manual o de pie a <b>1/3 – 1/2</b>.</li><li>Presione el botón de arranque <b>máximo 10 segundos</b>.</li></ol>
+<p class="warn">Use el bloqueo de diferencial solo con <b>alto riesgo de patinar</b>. Activarlo en terreno duro o mientras el tractor gira <b>daña la transmisión</b>.</p>
+<p><b>Pedal de aproximación lenta (A):</b> no es un embrague y <b>no se usa para cambiar de marcha</b>. Hundido a fondo deja la transmisión en neutro; al soltarlo poco a poco el tractor avanza "por pulgadas". Úselo solo en trayectos cortos y antes de frenar a fondo en movimiento.</p></div>
+<div class="pics" style="grid-template-columns:1fr">
+<figure><img src="img/b_arranque.jpg" alt="Panel de arranque" width="504" height="368"><figcaption>A. Indicador de bloqueo de diferencial · B. Indicador de freno de parqueo · C. Interruptor de bloqueo de diferencial · D. Interruptor de freno de parqueo · E. Llave · F. Botón de arranque</figcaption></figure>
+<figure><img src="img/b_pedales.jpg" alt="Pedales" width="502" height="267"><figcaption>A. Pedal de aproximación lenta · B. Pedal de freno · C. Acelerador de pie</figcaption></figure></div></div></div>
+
+<div class="pg"><span class="tag">Página 4-14</span><h3>Nivel de aceite de los ejes</h3>
+<div class="two"><ol><li>Encienda el motor y déjelo funcionar 5 a 10 minutos.</li><li>Apague el motor.</li><li><b>Eje trasero:</b> el aceite debe verse en la parte superior del acople (cerca del enganche trasero). Agregue Mobil Delvac 80W-90 Axle Oil si hace falta.</li><li><b>Eje delantero:</b> el aceite debe verse en el fondo del acople, debajo del protector. Agregue si hace falta.</li></ol>
+<div class="pics"><figure><img src="img/b_eje1.jpg" alt="Zona del enganche trasero" width="507" height="388"><figcaption>Acople ubicado cerca del enganche trasero.</figcaption></figure><figure><img src="img/b_eje2.jpg" alt="Tapón de nivel del eje" width="357" height="277"><figcaption>Tapón de nivel.</figcaption></figure></div></div></div>
+</div>
+</div></section>
+<section class="band" id="servicio"><div class="wrap">
+  <h2>Puntos de servicio</h2>
+  <p class="lead">Qué revisar, engrasar y limpiar, y cada cuánto. Opere siempre con los niveles entre el mínimo y el máximo.</p>
+  <div><span class="tag" style="display:inline-block;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px;margin-bottom:10px">Página 4-5 · manual básico</span>
+<figure class="paper"><img src="img/b_puntos_servicio.jpg" alt="Plano lateral con los 11 puntos de servicio numerados" width="1004" height="638"></figure>
+<table class="stack" style="margin-top:12px"><thead><tr><th>#</th><th>Tarea</th><th>Frecuencia</th></tr></thead><tbody>
+<tr><td>1</td><td>Engrasar cojinete de muñón del eje delantero (2 puntos)</td><td>Semanal</td></tr>
+<tr><td>2</td><td>Engrasar crucetas y cojinete del cardán (10 puntos)</td><td>Semanal</td></tr>
+<tr><td>3</td><td>Engrasar la articulación (3 puntos)</td><td>Semanal</td></tr>
+<tr><td>4</td><td>Engrasar cilindros de dirección (4 puntos)</td><td>Semanal</td></tr>
+<tr><td>5</td><td>Revisar presión de las llantas</td><td>Semanal</td></tr>
+<tr><td>6</td><td>Drenar agua del separador agua-combustible</td><td>Diaria</td></tr>
+<tr><td>7</td><td>Nivel de refrigerante (con la máquina fría)</td><td>Diaria</td></tr>
+<tr><td>8</td><td>Nivel de aceite de transmisión con la varilla</td><td>Diaria</td></tr>
+<tr><td>9</td><td>Nivel del tanque hidráulico</td><td>Diaria</td></tr>
+<tr><td>10</td><td>Nivel de aceite de los ejes</td><td>Semanal</td></tr>
+<tr><td>11</td><td>Nivel de aceite del motor</td><td>Diaria</td></tr>
+<tr><td>*</td><td>Inspeccionar fugas de aceite y repararlas antes de operar</td><td>Diaria</td></tr>
+<tr><td>R</td><td>Limpiar todos los radiadores (motor, servotransmisión, hidráulico y condensador) con la mano o, mejor, con una escoba pequeña</td><td>Diaria</td></tr>
+<tr><td>R</td><td>Sopletear los radiadores, según la polución o el material particulado de la cosecha</td><td>Mínimo 1 vez por semana</td></tr>
+<tr><td>S</td><td>Limpiar la pechera inferior de la servotransmisión</td><td>Diaria</td></tr>
+<tr><td>S</td><td>Lavar el compartimiento de la servotransmisión cuando haya una fuga de aceite</td><td>Cada fuga</td></tr></tbody></table></div>
+
+
+</div></section>
+
+<section class="band soft" id="dimensiones"><div class="wrap">
+  <h2>Dimensiones</h2>
+  <figure class="paper"><img src="img/dimensiones_es.jpg" alt="Plano lateral y frontal del tractor con sus medidas" width="1200" height="619"></figure>
+</div></section>
+
+<section class="band" id="cardanes"><div class="wrap">
+  <h2>Cardanes y rodamientos</h2>
+  <p class="lead">Página 4-5 del manual del operador (aplica también a la línea de inyección mecánica).</p>
+  <div>
+    <div class="two">
+      <figure class="paper"><img src="img/t3_cardanes.jpg" alt="Despiece del tren de cardanes entre transmisión y ejes" width="900" height="1239"></figure>
+      <div>
+        <p>El tren de cardanes lleva la fuerza de la transmisión a los dos ejes. Tiene 8 graseras que deben engrasarse con grasa multipropósito EP:</p>
+        <ol>
+          <li>Cruceta del lado del eje trasero.</li>
+          <li>Rodamiento de apoyo central (chumacera).</li>
+          <li>Cruceta intermedia trasera.</li>
+          <li>Junta deslizante del cardán trasero.</li>
+          <li>Cruceta intermedia delantera.</li>
+          <li>Cruceta del lado del eje delantero.</li>
+          <li>Junta deslizante del cardán delantero.</li>
+          <li>Cruceta del lado de la transmisión.</li>
+        </ol>
+        <p class="note">Grasa SAE multipropósito con 3 % a 5 % de bisulfuro de molibdeno, extrema presión (EP), NLGI GC-LB, grado NLGI 2.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft" id="capacidades"><div class="wrap">
+  <h2>Capacidades y fluidos</h2>
+  <p class="lead" id="capLead"></p>
+  <div class="capgrid" id="caps"></div>
+  <p class="warn" style="margin-top:16px"><b>Rango de operación:</b> los volúmenes son de referencia. Confirme siempre el nivel con la varilla (bayoneta), la mirilla o el tapón de nivel: debe quedar entre el mínimo y el máximo, ni por debajo ni por encima.</p>
+</div></section>
+
+<section class="band" id="otros"><div class="wrap">
+  <h2>Cambios de aceite</h2>
+  <p class="lead">Aceites y frecuencias de cambio del tractor GAME 85ATX.</p>
+  <div class="scroll"><table class="stack">
+  <thead><tr><th>Denominación</th><th>Componente</th><th>Material</th><th>Aceite</th><th style="text-align:right">Cantidad (gal)</th><th style="text-align:right">Cambio cada (h)</th></tr></thead>
+  <tbody>
+  <tr><td><b>GAME 85 ATX</b></td><td>Motor</td><td>1417680</td><td>Mobil Delvac Modern 15W40 FPT Min</td><td class="n">7,5</td><td class="n">600</td></tr>
+  <tr><td><b>GAME 85 ATX</b></td><td>Diferencial</td><td>1715879</td><td>Mobil Delvac 80W-90 Axle Oil</td><td class="n">8,25 por eje</td><td class="n">4.800</td></tr>
+  <tr><td><b>GAME 85 ATX</b></td><td>Servotransmisión</td><td>1654068</td><td>M-Mobiltrans HD 30 Drum-L</td><td class="n">9</td><td class="n">2.400</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:10px">Material = código de inventario del aceite. Frecuencia en horas de horómetro. Cantidades del GAME 85ATX según el manual del tractor.</p>
+</div></section>
+<section class="band" id="partes"><div class="wrap">
+  <h2>Identificación de partes</h2>
+  <p class="lead">Fotos del taller. Toque un número sobre la foto o en la lista para ver qué es y para qué sirve.</p>
+  <div class="tabs" id="ptabs" role="group" aria-label="Sistema"></div>
+  <div class="views" id="pviews" role="group" aria-label="Vista"></div>
+  <div class="printgal" id="printgal"></div>
+  <div class="pgrid">
+    <div class="photo" id="photo"><img id="pimg" alt=""></div>
+    <div><h3 id="ptitle" style="margin-top:0"></h3><p class="note" id="pnote"></p><ul class="plist" id="plist"></ul></div>
+  </div>
+</div></section>
+
+
+<section class="band soft" id="marchas"><div class="wrap">
+  <h2>Velocidad según la marcha</h2>
+  <p class="lead">Las marchas bajas dan más fuerza de tiro y poca velocidad; las altas, al revés. Toque una marcha para ver su rango.</p>
+  <div class="gears">
+    <div>
+      <div class="gpick" id="gpick" role="group" aria-label="Marcha"></div>
+      <div class="gout" aria-live="polite">
+        <div id="gname" style="font:700 22px 'Barlow Condensed',sans-serif">1ª marcha</div>
+        <div class="big" id="gspeed">1,8–4,3 km/h</div>
+        <small id="gforce"></small>
+      </div>
+      <p class="note" style="margin-top:12px">Valores aproximados leídos de la curva del fabricante: transmisión de 11 velocidades, llantas 600/65R34 R-1W, motor de 280 HP.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Rango de velocidad por marcha (km/h)</h3>
+      <div class="rows" id="grows"></div>
+      <div class="axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>35</span></div>
+      <details open style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Ver la curva original del fabricante</summary>
+        <figure class="paper" style="margin-top:10px"><img src="img/curva_traccion_es.jpg" alt="Curva de esfuerzo de tracción contra velocidad para las 11 marchas" width="1068" height="583"></figure>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Elaborado a partir del Manual de Operación del tractor 85ATX (inyección mecánica), el Manual del Operador GAME 85ATX Tier III y la hoja de especificaciones del fabricante. Fotos de partes: taller de mantenimiento. Ante cualquier duda, prevalece el manual del fabricante.</p>
+</div></footer>
+
+<script>
+{
+const PARTS={"motor_combustible": {"t": "Motor Cummins 6CTA 8.3 — lado de combustible", "p": [[30.0, 38.0, "Bomba de inyección en línea", "Envía el combustible a alta presión a cada inyector. Es la pieza clave de la versión de inyección mecánica."], [23.5, 16.7, "Líneas de inyección", "Seis tubos de acero de alta presión, uno por cilindro, de la bomba a los inyectores."], [39.5, 28.7, "Gobernador de la bomba", "Regula el caudal de combustible según la posición del acelerador."], [66.8, 42.7, "Filtro de combustible (FF5052)", "Filtro secundario de combustible."], [74.2, 44.0, "Filtro separador de agua", "Retiene el agua del diésel. Drenar a diario."], [59.0, 68.7, "Bloque de cilindros", "Cuerpo principal del motor: 6 cilindros en línea, 8,3 L."], [52.0, 84.0, "Cárter de aceite", "Depósito del aceite de motor, en la parte baja."], [24.0, 81.3, "Soporte delantero del motor", "Fija el motor al chasis."], [84.5, 69.3, "Carcasa del volante", "Une el motor con la servotransmisión."], [61.2, 56.7, "Bomba de transferencia (bombín)", "Lleva el diésel del tanque a los filtros y a la bomba de inyección. Su botón negro sirve para cebar y purgar el aire del sistema."], [45.7, 65.3, "Varilla medidora de aceite (bayoneta)", "Para revisar el nivel de aceite del motor. Debe quedar entre las marcas de mínimo y máximo."], [58.0, 14.0, "Post enfriador", "Enfría el aire comprimido por el turbo antes de que entre a los cilindros."], [83.5, 86.7, "Montaje del motor de arranque", "Aquí, debajo de la carcasa del volante, va montado el motor de arranque (en la foto no está instalado)."], [56.0, 28.3, "Culata", "Cierra los cilindros por arriba; aloja las válvulas y los inyectores."]]}, "motor_escape": {"t": "Motor — lado de escape", "p": [[42.0, 20.0, "Turbocompresor", "Usa los gases de escape para comprimir el aire de admisión y dar más potencia."], [30.0, 40.0, "Múltiple de escape", "Recoge los gases de los 6 cilindros y los lleva al turbo."], [40.5, 48.0, "Línea de retorno de lubricación del turbo", "Devuelve al motor el aceite que ya lubricó los rodamientos del turbo."], [54.0, 74.7, "Filtro de aceite (LF9009)", "Filtra el aceite del motor. Se cambia con cada cambio de aceite."], [65.5, 62.7, "Enfriador de aceite", "Baja la temperatura del aceite usando el refrigerante del motor."], [81.0, 30.0, "Salida de termostatos", "Carcasa de salida del refrigerante hacia el radiador (aloja 2 termostatos)."], [86.5, 63.3, "Polea guía de la correa", "Guía la correa de accesorios."], [9.5, 69.3, "Carcasa del volante", "Une el motor con la servotransmisión."], [85.5, 46.0, "Base para filtro de refrigerante (opcional)", "Algunos motores llevan aquí un filtro de refrigerante."], [53.7, 43.9, "Línea principal de lubricación del turbo", "Lleva aceite a presión desde el motor a los rodamientos del turbo."]]}, "motor_frontal": {"t": "Motor — vista frontal", "p": [[36.0, 71.3, "Amortiguador de vibraciones", "Dámper del cigüeñal: absorbe las vibraciones de torsión."], [60.0, 59.3, "Tapa de engranajes de distribución", "Cubre los engranajes que sincronizan cigüeñal, árbol de levas y bomba de inyección."], [20.0, 40.9, "Tensor automático de la correa", "Mantiene la tensión correcta de la correa."], [24.5, 55.9, "Bomba de agua", "Hace circular el refrigerante por el motor y el radiador."], [27.5, 28.9, "Salida de termostatos", "Salida de refrigerante hacia el radiador."], [38.5, 23.3, "Turbocompresor", ""], [76.5, 35.3, "Bomba de inyección", ""], [65.0, 84.8, "Soporte delantero del motor", ""]]}, "motor_superior": {"t": "Motor — vista superior", "p": [[14.0, 27.0, "Turbocompresor", ""], [54.0, 18.4, "Tubería de aire de admisión", "Lleva el aire comprimido del turbo al múltiple de admisión (mangueras azules)."], [55.5, 66.8, "Tapa de llenado de aceite", "Por aquí se agrega aceite IC15 Mobil 15W40."], [48.0, 51.8, "Tapa de válvulas", "Cubre el mecanismo de válvulas de la culata."], [76.0, 57.0, "Líneas de inyección", ""], [23.5, 60.0, "Múltiple de escape", ""], [15.0, 83.3, "Salida de termostatos", ""], [93.5, 78.8, "Bomba de inyección", ""], [79.0, 31.5, "Post enfriador", "Enfría el aire comprimido por el turbo antes de que entre a los cilindros."]]}, "termostatos": {"t": "Termostatos (vista por la salida de refrigerante)", "p": [[45.0, 40.9, "Termostato 1", "Abre el paso del refrigerante al radiador cuando el motor alcanza temperatura."], [45.0, 53.3, "Termostato 2", ""]]}, "trans_frontal": {"t": "Servotransmisión — lado motor", "p": [[74.5, 24.8, "Carcasa del convertidor de par", "Se atornilla a la carcasa del volante del motor."], [56.0, 38.6, "Eje de entrada estriado", "Recibe el giro del motor a través del convertidor."], [54.5, 64.5, "Válvula de control", "Bloque de solenoides que acopla los embragues de cada marcha (11 adelante / 3 atrás)."], [51.5, 75.4, "Brida de salida delantera", "Conecta el cardán hacia el eje delantero."], [19.0, 33.8, "Soporte de montaje", "Fija la transmisión al chasis."]]}, "trans_trasera": {"t": "Servotransmisión — lado trasero", "p": [[51.0, 83.3, "Brida de salida trasera", "Conecta el cardán hacia el eje trasero."], [42.0, 3.4, "Ojo de izaje", "Punto para levantar la transmisión."], [23.0, 60.0, "Tubo de la varilla medidora (bayoneta)", "Por aquí se revisa el nivel de aceite de la servotransmisión, con el motor en marcha según el manual."], [64.0, 48.8, "Carcasa de la transmisión", "Aloja engranajes y embragues. Revisar el nivel con la bayoneta a diario."], [22.5, 13.9, "Montaje de la bomba hidráulica", "Aquí va montada la bomba hidráulica que alimenta la servotransmisión y el sistema hidráulico del tractor (en la foto, la toma está tapada)."], [53.0, 73.9, "Freno de parqueo", "Carcasa redonda del freno de parqueo, montada en la salida trasera de la servotransmisión. Se aplica por resorte y se libera hidráulicamente."]]}, "eje_frontal": {"t": "Eje / diferencial — vista frontal", "p": [[50.0, 43.3, "Carcasa del diferencial", "Reparte la fuerza entre las dos ruedas. Aceite IC4 Mobil 85W140."], [49.0, 54.7, "Brida de entrada del piñón", "Recibe el cardán que viene de la transmisión."], [36.5, 51.3, "Alojamiento de frenos", "Frenos de disco húmedo en baño de aceite."], [20.0, 49.3, "Trompeta del eje", "Tubo que aloja el semieje."], [8.0, 50.0, "Mando final planetario", "Reducción planetaria y brida donde se monta la rueda."]]}, "eje_superior": {"t": "Eje / diferencial — vista superior", "p": [[20.5, 49.3, "Base de montaje al chasis", "Agujeros para fijar el eje al bastidor."], [42.0, 56.0, "Carcasa del diferencial", ""], [46.5, 34.0, "Entrada del piñón", ""], [96.0, 60.7, "Brida de rueda con espárragos", "Aquí se monta el rin."]]}, "enfriadores_det": {"t": "Compartimiento de enfriadores", "p": [[21.5, 37.5, "Condensador del aire acondicionado", "Es el más pequeño y va al frente."], [42.5, 26.9, "Radiador de la servotransmisión", "Mitad izquierda del radiador dividido. Enfría el aceite de la servotransmisión."], [83.0, 42.0, "Radiador hidráulico", "Mitad derecha del radiador dividido. Enfría el aceite del sistema hidráulico."]]}, "zona_servo": {"t": "Zona de la servotransmisión (articulación)", "p": [[34.5, 82.9, "Filtro del sistema de bloqueadores", "Filtro inferior izquierdo (marcado con el recuadro): aceite del sistema de bloqueo de diferenciales."], [84.0, 51.8, "Filtro de aceite del sistema hidráulico", "Filtro superior derecho."], [26.2, 49.9, "Varilla medidora (bayoneta) de la servo", "Para revisar el nivel de aceite de la servotransmisión: debe quedar entre mínimo y máximo. Medir el nivel con el motor encendido y hacer la prueba de la servilleta."], [26.5, 25.5, "Bomba del sistema hidráulico", "Se alcanza a ver parte de la bomba, arriba entre las mangueras."]]}, "filtro_servo": {"t": "Lado izquierdo del tractor: filtro de la servotransmisión", "p": [[30.0, 54.0, "Filtro de la servotransmisión", "Ubicado debajo de la cuchilla master."], [46.7, 32.5, "Cuchilla master", "Interruptor maestro de desconexión de baterías."], [80.0, 51.8, "Filtro de aceite del motor (LF9009)", ""]]}};
+const SPEC=[
+ ["MOTOR",["Cummins 8.3, 260 HP (194 kW) a 2.200 rpm; par máximo de 870 lb-pie (1.180 N·m) a 1.500 rpm; inyección mecánica (bomba en línea)","Filtro de aire de doble etapa para polvo severo, con indicador de servicio","Prefiltro centrífugo de polvo con expulsor automático","Separador primario de combustible/agua con filtro secundario de combustible","Tanque de combustible de acero de 120 gal (454 L) con tapa con llave y puerta de limpieza de 12 pulgadas"]],
+ ["TRANSMISIÓN",["Powershift con cambio por pulsos y cambio automático","Bloqueo del convertidor en todas las marchas","Selector de modo automático","Freno de estacionamiento aplicado por resorte y liberado hidráulicamente","Enfriador separado: la transmisión queda aislada de la contaminación del sistema hidráulico"],"Opcional:",["Powershift de 11 velocidades, mando directo y control electrónico: 11 adelante / 3 atrás"]],
+ ["EJES",["Tracción en todas las ruedas","Servicio pesado, planetarios, de doble reducción","Reducción de corona y piñón con mandos finales planetarios","Bloqueo de diferencial delantero y trasero accionado hidráulicamente","Eje delantero oscilante y trasero rígido","Frenos de servicio internos en baño de aceite"]],
+ ["CHASIS",["Bastidor soldado de servicio pesado","Articulación con rodamientos esféricos radiales y pasadores grandes endurecidos","Dos cilindros de dirección hidráulicos de doble acción, soldados, con bujes","Protectores inferiores completos y gancho de tiro delantero","Pintura amarilla brillante"]],
+ ["EQUIPO ESTÁNDAR",["Manómetro e indicador de presión de aceite del motor","Medidor e indicador de temperatura del refrigerante","Voltímetro","Medidor de combustible","Tacómetro con horómetro","Luz indicadora de nivel bajo de aceite hidráulico","Medidor e indicador de temperatura del aceite de transmisión","Medidor e indicador de presión de transmisión","Luz indicadora de servicio del filtro de aceite"]],
+ ["SISTEMA ELÉCTRICO",["(2) baterías de 12 V, 950 CCA, 180 RC","Alternador de 12 V CC y 160 A","Bocina, alarma de reversa e interruptor maestro de desconexión","Cuatro faros LED en el capó","Dos luces de trabajo LED delanteras ajustables y dos traseras/laterales","Dos luces de trabajo LED en el parachoques trasero","Luces de freno e indicadoras en el parachoques trasero; luces de advertencia en el techo de la cabina visibles adelante y atrás","Luz estroboscópica"]],
+ ["PUESTO DEL OPERADOR",["Puesto abierto con techo de acero soldado","Asiento de vinilo con suspensión mecánica, ajuste de posición y apoyabrazos","Columna de dirección con inclinación y ajuste telescópico","Plataforma basculante hidráulica manual"],"Opcional:",["Cabina con aire acondicionado y limpiaparabrisas trasero, basculante para dar servicio a la transmisión y al sistema hidráulico; radio AM/FM de grado marino con USB, puerto AUX y Bluetooth"]],
+ ["SISTEMA HIDRÁULICO",["Bomba de centro abierto para frenos, dirección y válvula de implementos","Tanque hidráulico presurizado de 44 gal (166,5 L) con filtración del 100 % y puerta de limpieza de 12 pulgadas","Válvula de centro abierto de 2 bancos con carretes para cilindros","Acumulador para frenado de emergencia"]],
+ ["OPCIONES VARIAS",["Conector eléctrico de 7 pines para varios remolques"]],
+ ["LLANTAS",["(4) 23.1X26, R1, 12 lonas","Rines de una pieza de servicio pesado"]]
+];
+document.getElementById('specCols').innerHTML=SPEC.map(b=>{let h=`<div class="blk"><h4>${b[0]}</h4><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;if(b[2])h+=`<em>${b[2]}</em><ul>${b[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;return h+'</div>'}).join('');
+
+
+const G=[[1.8,4.3,42300],[2.4,6.1,30100],[3.2,7.9,23200],[4.2,10.0,18400],[4.8,11.6,15700],[5.6,14.2,13100],[6.6,16.4,11200],[7.4,18.3,10100],[8.7,21.2,8600],[12.1,29.4,6200],[14.0,34.1,5300]];
+const nf=v=>v.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1});
+const gp=document.getElementById('gpick'),gr=document.getElementById('grows');
+gp.innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="${i==0}" aria-label="Marcha ${i+1}">${i+1}</button>`).join('');
+gr.innerHTML=G.map((g,i)=>`<div class="row" data-g="${i}"><b>${i+1}ª</b><div class="track"><div class="fill" style="left:${g[0]/35*100}%;width:${(g[1]-g[0])/35*100}%"></div></div><span style="white-space:nowrap;text-align:right">${nf(g[0])}–${nf(g[1])}</span></div>`).join('');
+function gear(i){const g=G[i];gp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==i));gr.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',r.dataset.g==i));
+ document.getElementById('gname').textContent=`${i+1}ª marcha`;document.getElementById('gspeed').textContent=`${nf(g[0])}–${nf(g[1])} km/h`;
+ document.getElementById('gforce').textContent=`Fuerza de tiro máxima aprox.: ${g[2].toLocaleString('es-CO')} lb (${Math.round(g[2]*0.4536/10)*10 .toLocaleString('es-CO')} kgf). Velocidad máxima: ${nf(g[1]/1.609)} mph.`}
+gp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)gear(+b.dataset.g)});
+gr.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)gear(+r.dataset.g)});
+gear(0);
+
+const SYS=[["Motor",["motor_combustible","motor_escape","motor_frontal","motor_superior","termostatos"],["Lado combustible","Lado escape","Frontal","Superior","Termostatos"],"Motor Cummins 6CTA 8.3 de inyección mecánica (bomba de inyección en línea)."],
+ ["Servotransmisión",["trans_frontal","trans_trasera"],["Lado motor","Lado trasero"],"Transmisión powershift de 11 velocidades adelante y 3 atrás."],
+ ["Diferenciales",["eje_frontal","eje_superior"],["Vista frontal","Vista superior"],"Ejes planetarios de doble reducción con frenos en baño de aceite. Aceite: Mobil Delvac 80W-90 Axle Oil."],
+ ["Enfriadores y filtros",["enfriadores_det","zona_servo","filtro_servo"],["Enfriadores","Zona de la servo","Filtro de la servo"],(()=>{const e="Los enfriadores van en 2 capas. Atrás, junto al ventilador, el radiador del motor (el más grande, no se ve en la foto). Delante de él, el radiador dividido: a la izquierda el de la servotransmisión y a la derecha el hidráulico. Al frente, el condensador del aire acondicionado, el más pequeño. Recomendaciones: limpiar todos los radiadores a diario con la mano o, mejor, con una escoba pequeña; sopletearlos según la polución o el material particulado de la cosecha, mínimo 1 vez por semana.";return [e,"Limpieza diaria de la pechera inferior de la servotransmisión. Cada vez que haya una fuga de aceite, se debe lavar el compartimiento.","Lado izquierdo del tractor: el filtro de la servotransmisión está debajo de la cuchilla master."]})()]];
+let cs=0,cv=0;
+const pt=document.getElementById('ptabs'),pv=document.getElementById('pviews'),ph=document.getElementById('photo'),pl=document.getElementById('plist'),pimg=document.getElementById('pimg');
+pt.innerHTML=SYS.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i==0}">${s[0]}</button>`).join('');
+function sel(n){ph.querySelectorAll('.hs').forEach(h=>h.classList.toggle('on',h.dataset.n==n));pl.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.n==n);b.setAttribute('aria-expanded',b.dataset.n==n)})}
+function view(){const s=SYS[cs],k=s[1][cv],d=PARTS[k];
+ pt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==cs));
+ pv.innerHTML=s[2].map((n,i)=>`<button type="button" data-v="${i}" aria-pressed="${i==cv}">${n}</button>`).join('');
+ pimg.src=`img/${k}.jpg`;pimg.alt=d.t;
+ const tall=['motor_frontal','motor_superior','termostatos','trans_frontal','trans_trasera','enfriadores','enfriadores_det','zona_servo','filtro_servo'].includes(k);ph.classList.toggle('tall',tall);
+ ph.querySelectorAll('.hs').forEach(h=>h.remove());
+ ph.insertAdjacentHTML('beforeend',d.p.map((p,i)=>`<button type="button" class="hs" data-n="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="${i+1}. ${p[2]}">${i+1}</button>`).join(''));
+ document.getElementById('ptitle').textContent=d.t;document.getElementById('pnote').textContent=Array.isArray(s[3])?s[3][cv]:s[3];
+ pl.innerHTML=d.p.map((p,i)=>`<li><button type="button" data-n="${i}" aria-expanded="false"><b class="k">${i+1}</b><span>${p[2]}${p[3]?`<small>${p[3]}</small>`:''}</span></button></li>`).join('');
+ sel(0)}
+pt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cs=+b.dataset.s;cv=0;view()}});
+pv.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cv=+b.dataset.v;view()}});
+ph.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)sel(b.dataset.n)});
+pl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.n)});
+view();
+document.getElementById('printgal').innerHTML=SYS.map(x=>x[1].map(k=>{const d=PARTS[k];return `<div class="pg-item"><h3>${d.t}</h3><img src="img/${k}_rot.jpg" alt="${d.t}"><ol>${d.p.map(p=>`<li><b>${p[2]}</b>${p[3]?' — '+p[3]:''}</li>`).join('')}</ol></div>`}).join('')).join('');
+
+const L=g=>{const v=g*3.785;return (v>=100?Math.round(v).toLocaleString('es-CO'):nf(v))+' L'};
+const CAP={lead:"Línea de inyección mecánica (motor Cummins 8.3 de 260 HP). Fuente: manual básico, página 2-3, con capacidades confirmadas por el taller.",rows:[
+  ["Motor",7.5,"IC15 · Mobil 15W40",""],
+  ["Tanque hidráulico",44,"IC8 · Mobil Fluid 424",""],
+  ["Eje delantero (diferencial)",8.25,"Mobil Delvac 80W-90 Axle Oil",""],
+  ["Eje trasero (diferencial)",8.25,"Mobil Delvac 80W-90 Axle Oil",""],
+  ["Transmisión",9,"",""],
+  ["Radiador (refrigerante)",15,"",""],
+  ["Combustible",120,"","Diésel (ACPM) grado 1-D o 2-D (ASTM)."]]};
+{const c=CAP;document.getElementById('capLead').textContent=c.lead;
+ document.getElementById('caps').innerHTML=c.rows.map(r=>`<div class="cap"><h4>${r[0]}</h4><div class="q">${String(r[1]).replace('.',',')} <small>gal</small></div>${r[2]?`<span class="lub">${r[2]}</span>`:''}${r[3]?`<p>${r[3]}</p>`:''}</div>`).join('')+
+  `<div class="cap"><h4>Grasa</h4><div class="q" style="font-size:26px">NLGI 2 · EP</div><p>Multipropósito SAE con 3 % a 5 % de bisulfuro de molibdeno, clasificación NLGI GC-LB.</p></div>`;}
+}
+</script>
+</body>
+</html>
